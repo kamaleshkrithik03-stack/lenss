@@ -1,0 +1,47 @@
+[gd_scene format=3 uid="uid://8frve36i886t"]
+
+[node name="main" type="Node2D" unique_id=2063544550]
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=734202252]
+offset_right = 1153.0
+offset_bottom = 648.0
+color = Color(0, 0, 0, 1)
+
+[node name="optical" type="Node2D" parent="." unique_id=659941480]
+
+[node name="lens" type="Node2D" parent="optical" unique_id=38760992]
+
+[node name="Convex" type="Sprite2D" parent="optical/lens" unique_id=1563014773]
+
+[node name="focal line and all" type="Node2D" parent="." unique_id=1230712046]
+
+[node name="principal line ig" type="Line2D" parent="focal line and all" unique_id=28769460]
+points = PackedVector2Array(0, 324, 1152, 324)
+width = 1.0
+
+[node name="o" type="Label" parent="focal line and all/principal line ig" unique_id=1793456404]
+offset_left = 621.0
+offset_top = 354.0
+offset_right = 652.0
+offset_bottom = 409.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 40
+text = "O"
+
+[node name="F" type="Label" parent="focal line and all" unique_id=999064332]
+offset_left = 387.0
+offset_top = 363.0
+offset_right = 408.0
+offset_bottom = 418.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 40
+text = "F"
+
+[node name="o" type="Label" parent="focal line and all" unique_id=61364708]
+offset_left = 649.0
+offset_top = 283.0
+offset_right = 680.0
+offset_bottom = 338.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 40
+text = "."
