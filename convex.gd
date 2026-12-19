@@ -13,10 +13,10 @@ extends Node2D
 	set(v):
 		segments_of_arcs = max(4, v)
 		_rebuild_lens()
-@export var refractive_index := 1.5
-@export var lens_becomes_mirror := false
+@export var refractive_index : float = 1.5
+@export var lens_becomes_mirror : bool = false
 @onready var body: Polygon2D = $lens
-var polygon := PackedVector2Array()
+var polygon : PackedVector2Array = PackedVector2Array()
 func _ready() -> void:
 	_rebuild_lens()
 func _rebuild_lens() -> void:
@@ -28,12 +28,12 @@ func _rebuild_lens() -> void:
 		var t : float = float(i) / float(segments_of_arcs)
 		var y : float = lerp(-half_height, half_height, t)
 		var x : float = -(sqrt(max(0.0, r * r - y * y)) - center_offset)
-		var inside: float = maxf(0.0, r * r - y * y)
+		var _inside: float = maxf(0.0, r * r - y * y)
 		pts.append(Vector2(x, y))
 	for i in range(segments_of_arcs - 1, 0, -1):
 		var t : float = float(i) / float(segments_of_arcs)
 		var y : float = lerp(-half_height, half_height, t)
-		var x : float = -(sqrt(max(0.0, r * r - y * y)) - center_offset)
+		var x : float = (sqrt(max(0.0, r * r - y * y)) - center_offset)
 		var inside: float = maxf(0.0, r * r - y * y)
 		pts.append(Vector2(x, y))
 	polygon = pts

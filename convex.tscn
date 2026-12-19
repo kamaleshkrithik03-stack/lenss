@@ -1,5 +1,7 @@
 [gd_scene format=3 uid="uid://8frve36i886t"]
 
+[ext_resource type="Script" uid="uid://cojmsk27373d4" path="res://convex.gd" id="1_1a635"]
+
 [node name="main" type="Node2D" unique_id=2063544550]
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=734202252]
@@ -12,12 +14,9 @@ color = Color(0, 0, 0, 1)
 [node name="lens" type="Node2D" parent="optical" unique_id=38760992]
 
 [node name="convex" type="Node2D" parent="optical/lens" unique_id=952714372]
+script = ExtResource("1_1a635")
 
-[node name="1" type="Polygon2D" parent="optical/lens/convex" unique_id=291015071]
-position = Vector2(-154.1684, -11.801388)
-scale = Vector2(0.08668004, -0.017361112)
-polygon = PackedVector2Array(428.8, -43.599995, 424.8, -45.199997, 376.8, -30.799995, 376, -30.799995, 260.8, -69.2, 200, -37.199997, 123.20001, -16.399994, -85.600006, -11.599998, -168.79999, -38.799995, -168.79999, -63.599995)
-uv = PackedVector2Array(428.8, -43.599995, 424.8, -45.199997, 376.8, -30.799995, 376, -30.799995, 260.8, -69.2, 200, -37.199997, 123.20001, -16.399994, -85.600006, -11.599998, -168.79999, -38.799995, -168.79999, -63.599995)
+[node name="lens" type="Polygon2D" parent="optical/lens/convex" unique_id=961534757]
 
 [node name="focal line and all" type="Node2D" parent="." unique_id=1230712046]
 
