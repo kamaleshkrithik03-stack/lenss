@@ -1,0 +1,115 @@
+[gd_scene format=3 uid="uid://8frve36i886t"]
+
+[ext_resource type="Script" uid="uid://cojmsk27373d4" path="res://convex.gd" id="1_1a635"]
+
+[node name="main" type="Node2D" unique_id=2063544550]
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=734202252]
+offset_right = 1153.0
+offset_bottom = 648.0
+color = Color(0, 0, 0, 1)
+
+[node name="optical" type="Node2D" parent="." unique_id=659941480]
+
+[node name="lens" type="Node2D" parent="optical" unique_id=38760992]
+
+[node name="convex" type="Node2D" parent="optical/lens" unique_id=952714372]
+script = ExtResource("1_1a635")
+
+[node name="1" type="Polygon2D" parent="optical/lens/convex" unique_id=291015071]
+
+[node name="focal line and all" type="Node2D" parent="." unique_id=1230712046]
+
+[node name="principal line ig" type="Line2D" parent="focal line and all" unique_id=28769460]
+points = PackedVector2Array(0, 324, 1152, 324)
+width = 1.0
+
+[node name="o" type="Label" parent="focal line and all" unique_id=1793456404]
+offset_left = 577.0
+offset_top = 316.0
+offset_right = 608.0
+offset_bottom = 371.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 40
+text = "O"
+
+[node name="o" type="Label" parent="focal line and all/o" unique_id=61364708]
+layout_mode = 0
+offset_left = -1.0
+offset_top = -33.0
+offset_right = 10.0
+offset_bottom = 22.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 40
+text = "."
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="2FL" type="Label" parent="focal line and all" unique_id=1877498781]
+offset_left = 136.0
+offset_top = 321.0
+offset_right = 180.0
+offset_bottom = 434.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 40
+text = "2F
+"
+
+[node name="Label" type="Label" parent="focal line and all/2FL" unique_id=1900376146]
+layout_mode = 0
+offset_top = -37.0
+offset_right = 40.0
+offset_bottom = 18.0
+theme_override_font_sizes/font_size = 40
+text = "."
+
+[node name="F" type="Label" parent="focal line and all" unique_id=999064332]
+offset_left = 356.0
+offset_top = 321.0
+offset_right = 377.0
+offset_bottom = 376.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 40
+text = "F"
+
+[node name="Label" type="Label" parent="focal line and all/F" unique_id=1677988683]
+layout_mode = 0
+offset_top = -37.0
+offset_right = 40.0
+offset_bottom = 18.0
+theme_override_font_sizes/font_size = 40
+text = "."
+
+[node name="F2" type="Label" parent="focal line and all" unique_id=1511406140]
+offset_left = 796.0
+offset_top = 321.0
+offset_right = 817.0
+offset_bottom = 376.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 40
+text = "F"
+
+[node name="Label" type="Label" parent="focal line and all/F2" unique_id=660212132]
+layout_mode = 0
+offset_top = -37.0
+offset_right = 40.0
+offset_bottom = 18.0
+theme_override_font_sizes/font_size = 40
+text = "."
+
+[node name="2fR" type="Label" parent="focal line and all" unique_id=564352812]
+offset_left = 1016.0
+offset_top = 321.0
+offset_right = 1037.0
+offset_bottom = 376.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 40
+text = "2F"
+
+[node name="Label" type="Label" parent="focal line and all/2fR" unique_id=693941949]
+layout_mode = 0
+offset_top = -37.0
+offset_right = 40.0
+offset_bottom = 18.0
+theme_override_font_sizes/font_size = 40
+text = "."
