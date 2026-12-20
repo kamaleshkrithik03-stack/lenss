@@ -6,6 +6,29 @@ extends Node2D
 var dragging: bool = false
 func _ready() -> void:
 	back_to_axis()
-
+func _unhandled_input(event: InputEvent) -> void:
+	if not drag_using_the_mouse or principal_line == null:
+		return
+	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
+		if event.pressed and get_global_mouse_position().distance_to(global_position) < 40.0:
+			dragging = true
+		elif not event.pressed:
+			dragging = false
+	elif event is InputEventMouseMotion and dragging:
+		global_position = get_global_mouse_position()
+		back_to_axis()
 func back_to_axis() -> void:
-	pass
+	if principal_line == null or principal_line.get_point_count() < 2:
+		return
+	var a: Vector2 = principal_line.to_global(principal_line.get_point_position(0))
+	var b: Vector2 = principal_line.to_global(principal_line.get_point_position(1))
+	var ab: Vector2 = b - a
+	var len_square: float = ab.length_squared()
+	if len_square < 0.0001:
+		return
+	var t: float = clampf((global_position - a).dot(ab) / len_square, 0.0, 1.0)
+	global_position = a + ab * t
+	
+func get_tip_global() -> Vector2:
+	return global_position + Vector2(0.0, -height_of_arrow)
+	
