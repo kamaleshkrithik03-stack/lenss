@@ -4,6 +4,22 @@
 [ext_resource type="Script" uid="uid://dmwst56rwbqfe" path="res://object(arrow).gd" id="2_vkqrf"]
 [ext_resource type="Script" uid="uid://d1pwo58f30lnf" path="res://ray.gd" id="3_cy3ra"]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_cy3ra"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.75237674, 0.056115873, 3.85046e-07, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+corner_detail = 5
+
 [node name="main" type="Node2D" unique_id=2063544550]
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=734202252]
@@ -146,3 +162,12 @@ offset_right = 40.0
 offset_bottom = 18.0
 theme_override_font_sizes/font_size = 40
 text = "."
+
+[node name="menu" type="Button" parent="." unique_id=1657825249]
+offset_left = 4.0
+offset_top = 38.0
+offset_right = 109.0
+offset_bottom = 82.0
+theme_override_font_sizes/font_size = 26
+theme_override_styles/normal = SubResource("StyleBoxFlat_cy3ra")
+text = "Menu"
