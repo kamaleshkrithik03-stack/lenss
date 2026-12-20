@@ -19,33 +19,23 @@ func _draw() -> void:
 	var focal_poin_left: Vector2 = to_local(f_left.global_position + f_left.size * 0.5)
 	var focal_point_right: Vector2 = to_local(f_right.global_position + f_right.size * 0.5)
 	var lens_x: float =  o_position.x
-	var top_y: float = o_position.y - lens_half_height
-	var lens_top: Vector2 = Vector2(lens_x, top_y)
-	
-	var direction_r1: Vector2 = (focal_point_right - lens_top).normalized()
-	var ray1_end: Vector2 = lens_top + direction_r1 * ray_extend
-	draw_line(tip, lens_top, Color(1, 1, 1), 2.5)
-	draw_line(lens_top, ray1_end, Color(1, 1, 1), 2.5)
-	
+	var on_left:= tip.x <= lens_x
+	var far_focus: Vector2 = focal_point_right if on_left else focal_poin_left
+	var near_focus: Vector2 = focal_poin_left if on_left else focal_point_right
+	var hitlens := Vector2(lens_x, tip.y)
+	var direction_r1: Vector2 = (far_focus - hitlens).normalized()
+	var ray1_end: Vector2 = hitlens + direction_r1 * ray_extend
+	draw_line(tip, hitlens, Color(1, 1, 1), 2.5)
+	draw_line(hitlens, ray1_end, Color(1, 1, 1), 2.5)
 	var direction_r2: Vector2 = (o_position - tip).normalized()
 	var ray2_end: Vector2 = tip + direction_r2 * (tip.distance_to(o_position) + ray_extend)
 	draw_line(tip, ray2_end, Color(1, 1, 1), 2.5)
-	var on_left:= tip.x <= lens_x
-	var near_focus: Vector2 = focal_poin_left if on_left else focal_point_right
+
 	if absf(lens_x - tip.x) < absf(near_focus.x - lens_x) - 1.0:
 		if direction_r1.length_squared() > 0.0001:
-			_dashed_line_draw(lens_top, lens_top - direction_r1 * virtualrays_extend, Color(1, 1, 1, 0.75), 2.0, 10.0, 7.0)
-	var dx_f: float = focal_poin_left.x - tip.x
-	var hit_y: float = tip.y
-	if absf(dx_f) > 0.001:
-		var t_lens: float = (lens_x - tip.x) / dx_f
-		hit_y = tip.y + (focal_poin_left.y - tip.y) * t_lens
-	var lens_hit3: Vector2 = Vector2(lens_x, hit_y)
-	var exit_direction3L: Vector2 = Vector2(signf(focal_point_right.x - o_position.x), 0.0)
-	if exit_direction3L.x == 0.0:
-		exit_direction3L.x = 1.0
-	draw_line(tip, lens_hit3, Color(1, 1, 1), 2.5)
-	draw_line(lens_hit3, lens_hit3 + exit_direction3L * ray_extend, Color(1, 1, 1), 2.5)
+			_dashed_line_draw(hitlens, hitlens - direction_r1 * virtualrays_extend, Color(1, 1, 1, 0.75), 2.0, 10.0, 7.0)
+		if direction_r2.length_squared() > 0.0001:
+			_dashed_line_draw(o_position, o_position - direction_r2 * virtualrays_extend, Color(1, 1, 1, 0.75), 2.0, 10.0, 7.0)
 func _dashed_line_draw(from: Vector2, to: Vector2, color: Color, width: float, dash: float, gap: float) -> void:
 	var total: float = from.distance_to(to)
 	if total <= 0.001:

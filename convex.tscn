@@ -24,19 +24,22 @@ color = Color(0.5647059, 0.8235294, 1, 0.70980394)
 polygon = PackedVector2Array(0, -100, -4.4559064, -90, -8.366052, -80, -11.759182, -70, -14.658624, -60, -17.083206, -50, -19.047947, -40, -20.564554, -30, -21.64179, -20, -22.285744, -10, -22.5, 0, -22.285744, 10, -21.64179, 20, -20.564554, 30, -19.047947, 40, -17.083206, 50, -14.658624, 60, -11.759182, 70, -8.366052, 80, -4.4559064, 90, 0, 100, 4.4559064, 90, 8.366052, 80, 11.759182, 70, 14.658624, 60, 17.083206, 50, 19.047947, 40, 20.564554, 30, 21.64179, 20, 22.285744, 10, 22.5, 0, 22.285744, -10, 21.64179, -20, 20.564554, -30, 19.047947, -40, 17.083206, -50, 14.658624, -60, 11.759182, -70, 8.366052, -80, 4.4559064, -90)
 
 [node name="object(arrow)" type="Node2D" parent="optical" unique_id=1283640986 node_paths=PackedStringArray("principal_line")]
-position = Vector2(6, 4)
+position = Vector2(20, 20)
 script = ExtResource("2_vkqrf")
 principal_line = NodePath("../../focal line and all/principal line ig")
 
 [node name="tail" type="Line2D" parent="optical/object(arrow)" unique_id=564017271]
+position = Vector2(-291, -321)
 points = PackedVector2Array(291, 321, 291, 251)
 width = 6.0
 
 [node name="head1" type="Line2D" parent="optical/object(arrow)" unique_id=1017882053]
+position = Vector2(-291, -321)
 points = PackedVector2Array(291, 252, 278, 264)
 width = 5.0
 
 [node name="head2" type="Line2D" parent="optical/object(arrow)" unique_id=1032425722]
+position = Vector2(-291, -321)
 points = PackedVector2Array(291, 252, 302, 263)
 width = 5.0
 
