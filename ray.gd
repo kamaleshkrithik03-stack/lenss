@@ -18,13 +18,15 @@ func _draw() -> void:
 	var o_position: Vector2 = to_local(lens.global_position)
 	var focal_poin_left: Vector2 = to_local(f_left.global_position + f_left.size * 0.5)
 	var focal_point_right: Vector2 = to_local(f_right.global_position + f_right.size * 0.5)
-	var lens_x: float =  o_position.x
-	var on_left:= tip.x <= lens_x
+	focal_poin_left.y = o_position.y
+	focal_point_right.y = o_position.y
+	var lens_x: float = o_position.x
+	var on_left := tip.x <= lens_x
 	var far_focus: Vector2 = focal_point_right if on_left else focal_poin_left
 	var near_focus: Vector2 = focal_poin_left if on_left else focal_point_right
 	var hitlens := Vector2(lens_x, tip.y)
 	var direction_r1: Vector2 = (far_focus - hitlens).normalized()
-	var ray1_end: Vector2 = hitlens + direction_r1 * ray_extend
+	var ray1_end: Vector2 = hitlens + direction_r1 * maxf(ray_extend, hitlens.distance_to(far_focus) + 250.0)
 	draw_line(tip, hitlens, Color(1, 1, 1), 2.5)
 	draw_line(hitlens, ray1_end, Color(1, 1, 1), 2.5)
 	var direction_r2: Vector2 = (o_position - tip).normalized()
