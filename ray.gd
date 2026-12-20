@@ -29,11 +29,11 @@ func _draw() -> void:
 	var ray2_end: Vector2 = tip + direction_r2 * ray_extend
 	draw_line(tip, ray2_end, Color(1, 1, 1), 2.5)
 	
-	var t_lens: float = (lens_x - tip.x) / maxf(absf(f_left.x - tip.x), 0.001)
-	var hit_y: float = lerpf(tip.y, f_left.y, clampf(t_lens, 0.0, 2.0))
+	var t_lens: float = (lens_x - tip.x) / maxf(absf(focus_left.x - tip.x), 0.001)
+	var hit_y: float = lerpf(tip.y, focus_left.y, clampf(t_lens, 0.0, 2.0))
 	var lens_hit3: Vector2 = Vector2(lens_x, hit_y)
 	var exit_direction3L: Vector2 = Vector2(signf(focus_right.x - o_position.x), 0.0)
-	if exit_direction3L == 0.0:
+	if exit_direction3L.x == 0.0:
 		exit_direction3L.x = 1.0
 	draw_line(tip, lens_hit3, Color(1, 1, 1), 2.5)
 	draw_line(lens_hit3, lens_hit3 + exit_direction3L * ray_extend, Color(1, 1, 1), 2.5)

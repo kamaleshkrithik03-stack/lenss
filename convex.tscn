@@ -41,8 +41,6 @@ width = 5.0
 
 [node name="ray" type="Node2D" parent="optical" unique_id=1511070958]
 script = ExtResource("3_cy3ra")
-lens_half_height = null
-ray_extend = null
 
 [node name="focal line and all" type="Node2D" parent="." unique_id=1230712046]
 
