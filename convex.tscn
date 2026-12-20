@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://cojmsk27373d4" path="res://convex.gd" id="1_1a635"]
 [ext_resource type="Script" uid="uid://dmwst56rwbqfe" path="res://object(arrow).gd" id="2_vkqrf"]
+[ext_resource type="Script" uid="uid://d1pwo58f30lnf" path="res://ray.gd" id="3_cy3ra"]
 
 [node name="main" type="Node2D" unique_id=2063544550]
 
@@ -37,6 +38,11 @@ width = 5.0
 [node name="head2" type="Line2D" parent="optical/object(arrow)" unique_id=1032425722]
 points = PackedVector2Array(291, 252, 302, 263)
 width = 5.0
+
+[node name="ray" type="Node2D" parent="optical" unique_id=1511070958]
+script = ExtResource("3_cy3ra")
+lens_half_height = null
+ray_extend = null
 
 [node name="focal line and all" type="Node2D" parent="." unique_id=1230712046]
 
