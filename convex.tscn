@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://8frve36i886t"]
 
 [ext_resource type="Script" uid="uid://cojmsk27373d4" path="res://convex.gd" id="1_1a635"]
+[ext_resource type="Script" uid="uid://co23v7sxy0xdt" path="res://main.gd" id="1_54f1c"]
 [ext_resource type="Script" uid="uid://dmwst56rwbqfe" path="res://object(arrow).gd" id="2_vkqrf"]
 [ext_resource type="Script" uid="uid://d1pwo58f30lnf" path="res://ray.gd" id="3_cy3ra"]
 
@@ -20,7 +21,9 @@ corner_radius_bottom_right = 8
 corner_radius_bottom_left = 8
 corner_detail = 5
 
-[node name="main" type="Node2D" unique_id=2063544550]
+[node name="main" type="Node2D" unique_id=2063544550 node_paths=PackedStringArray("menu_button")]
+script = ExtResource("1_54f1c")
+menu_button = NodePath("menu")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=734202252]
 offset_right = 1153.0
