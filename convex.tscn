@@ -25,6 +25,7 @@ corner_detail = 5
 [node name="ColorRect" type="ColorRect" parent="." unique_id=734202252]
 offset_right = 1153.0
 offset_bottom = 648.0
+mouse_filter = 2
 color = Color(0, 0, 0, 1)
 
 [node name="optical" type="Node2D" parent="." unique_id=659941480]
@@ -33,7 +34,6 @@ color = Color(0, 0, 0, 1)
 
 [node name="convex" type="Node2D" parent="optical/lens" unique_id=952714372]
 script = ExtResource("1_1a635")
-lens_becomes_mirror = true
 
 [node name="lens" type="Polygon2D" parent="optical/lens/convex" unique_id=961534757]
 position = Vector2(576, 325)
@@ -45,20 +45,19 @@ position = Vector2(20, 20)
 script = ExtResource("2_vkqrf")
 principal_line = NodePath("../../focal line and all/principal line ig")
 
-[node name="tail" type="Line2D" parent="optical/object(arrow)" unique_id=564017271]
-position = Vector2(-291, -321)
-points = PackedVector2Array(291, 321, 291, 251)
+[node name="tail" type="Line2D" parent="optical/object(arrow)" unique_id=1369010269]
+points = PackedVector2Array(0, 0, 0, -64)
+width = 8.0
+
+[node name="head 1" type="Line2D" parent="optical/object(arrow)" unique_id=1100078608]
+position = Vector2(0, -21)
+points = PackedVector2Array(0, -42, -11, -29)
 width = 6.0
 
-[node name="head1" type="Line2D" parent="optical/object(arrow)" unique_id=1017882053]
-position = Vector2(-291, -321)
-points = PackedVector2Array(291, 252, 278, 264)
-width = 5.0
-
-[node name="head2" type="Line2D" parent="optical/object(arrow)" unique_id=1032425722]
-position = Vector2(-291, -321)
-points = PackedVector2Array(291, 252, 302, 263)
-width = 5.0
+[node name="head2" type="Line2D" parent="optical/object(arrow)" unique_id=1508277381]
+position = Vector2(-1, -22)
+points = PackedVector2Array(0, -41, 10, -28)
+width = 6.0
 
 [node name="ray" type="Node2D" parent="optical" unique_id=1511070958 node_paths=PackedStringArray("arrow_object", "lens", "f_left", "f_right")]
 script = ExtResource("3_cy3ra")
@@ -164,10 +163,10 @@ theme_override_font_sizes/font_size = 40
 text = "."
 
 [node name="menu" type="Button" parent="." unique_id=1657825249]
-offset_left = 4.0
-offset_top = 38.0
-offset_right = 109.0
-offset_bottom = 82.0
+offset_left = 1025.0
+offset_top = 25.0
+offset_right = 1130.0
+offset_bottom = 69.0
 theme_override_font_sizes/font_size = 26
 theme_override_styles/normal = SubResource("StyleBoxFlat_cy3ra")
 text = "Menu"
