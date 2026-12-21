@@ -8,7 +8,7 @@ ok so so far only the convexx lens works as it took me a lotta time juz to get i
 So juz click on the arrow and move it(its locked onto the principal line)
 
 ## how to run
-ok so go ahead and run the page at itch.io <link over here one sec>!
+ok so go ahead and run the page at itch.io [link][https://kamaleshk.itch.io/lens]!
 If you prefer the .exe go ahead and download it from the release, and open it!
 i think its the 64 bit version i might include it for linux as well
 
