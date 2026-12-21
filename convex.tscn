@@ -34,11 +34,29 @@ color = Color(0, 0, 0, 1)
 
 [node name="convex" type="Node2D" parent="optical/lens" unique_id=952714372]
 script = ExtResource("1_1a635")
+refractive_index = 0.8
 
 [node name="lens" type="Polygon2D" parent="optical/lens/convex" unique_id=961534757]
 position = Vector2(576, 325)
 color = Color(0.5647059, 0.8235294, 1, 0.70980394)
 polygon = PackedVector2Array(0, -100, -4.4559064, -90, -8.366052, -80, -11.759182, -70, -14.658624, -60, -17.083206, -50, -19.047947, -40, -20.564554, -30, -21.64179, -20, -22.285744, -10, -22.5, 0, -22.285744, 10, -21.64179, 20, -20.564554, 30, -19.047947, 40, -17.083206, 50, -14.658624, 60, -11.759182, 70, -8.366052, 80, -4.4559064, 90, 0, 100, 4.4559064, 90, 8.366052, 80, 11.759182, 70, 14.658624, 60, 17.083206, 50, 19.047947, 40, 20.564554, 30, 21.64179, 20, 22.285744, 10, 22.5, 0, 22.285744, -10, 21.64179, -20, 20.564554, -30, 19.047947, -40, 17.083206, -50, 14.658624, -60, 11.759182, -70, 8.366052, -80, 4.4559064, -90)
+
+[node name="imagearrow" type="Node2D" parent="optical" unique_id=42213411]
+position = Vector2(20, 20)
+
+[node name="tail" type="Line2D" parent="optical/imagearrow" unique_id=153533435]
+points = PackedVector2Array(0, 0, 0, -64)
+width = 8.0
+
+[node name="head 1" type="Line2D" parent="optical/imagearrow" unique_id=1367833293]
+position = Vector2(0, -21)
+points = PackedVector2Array(0, -42, -11, -29)
+width = 6.0
+
+[node name="head2" type="Line2D" parent="optical/imagearrow" unique_id=135234418]
+position = Vector2(-1, -22)
+points = PackedVector2Array(0, -41, 10, -28)
+width = 6.0
 
 [node name="object(arrow)" type="Node2D" parent="optical" unique_id=1283640986 node_paths=PackedStringArray("principal_line")]
 position = Vector2(20, 20)
@@ -59,12 +77,13 @@ position = Vector2(-1, -22)
 points = PackedVector2Array(0, -41, 10, -28)
 width = 6.0
 
-[node name="ray" type="Node2D" parent="optical" unique_id=1511070958 node_paths=PackedStringArray("arrow_object", "lens", "f_left", "f_right")]
+[node name="ray" type="Node2D" parent="optical" unique_id=1511070958 node_paths=PackedStringArray("arrow_object", "lens", "f_left", "f_right", "image_arrow")]
 script = ExtResource("3_cy3ra")
 arrow_object = NodePath("../object(arrow)")
 lens = NodePath("../lens/convex/lens")
 f_left = NodePath("../../focal line and all/F/FL")
 f_right = NodePath("../../focal line and all/F2/FR")
+image_arrow = NodePath("../imagearrow")
 
 [node name="focal line and all" type="Node2D" parent="." unique_id=1230712046]
 
